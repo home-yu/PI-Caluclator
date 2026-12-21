@@ -9,6 +9,7 @@
 |---|---|---|
 | [`pi/`](pi/) | 基の方法。CPU で逐次計算 | gcc |
 | [`pi-cuda/`](pi-cuda/) | `pi/` と同じアルゴリズムで、多倍長演算の内部を CUDA で並列化 ([詳細](pi-cuda/README.md)) | nvcc, NVIDIA GPU |
+| [`pi-hybrid/`](pi-hybrid/) | Σ計算は CPU (`pi` と同じ処理)、π^4計算・4乗根は GPU (`pi-cuda` と同じ処理) ([詳細](pi-hybrid/README.md)) | nvcc, NVIDIA GPU |
 
 ## クイックスタート
 
@@ -16,6 +17,7 @@
 make                    # 全方法をビルド (10万桁)
 make run M=pi           # CPU 版を実行
 make compare PI=8000    # 全方法を tmux で左右に並べて同時実行 (約1.6万桁)
+make compare M="pi pi-hybrid" PI=8000   # 選んだ方法だけを並べて実行
 ```
 
 ## アルゴリズム
@@ -43,7 +45,7 @@ $$
 | `make` | ビルド (既定: `PI=50000`) |
 | `make PI=1000` | 桁数を指定してビルド。`PI` を変えると自動で再ビルド |
 | `make run` | ビルドして実行 (ルートでは `make run M=pi` のように方法を指定) |
-| `make compare` | 全方法を tmux で左右に並べて同時実行 (ルートのみ) |
+| `make compare` | 全方法を tmux で左右に並べて同時実行 (ルートのみ)。`M="pi pi-cuda"` で方法を選べる |
 | `make clean` | 生成物を削除 |
 
 `PI` と桁数の関係:
@@ -98,7 +100,8 @@ $$
 │   ├── pi.c          メイン
 │   ├── mulprec.{h,c} 多倍長演算
 │   └── pi.txt        検算用の円周率 10 万桁
-└── pi-cuda/          CUDA 版 (pi.txt は ../pi/pi.txt へのリンク)
+├── pi-cuda/          CUDA 版 (pi.txt は ../pi/pi.txt へのリンク)
+└── pi-hybrid/        ハイブリッド版 (Σ は CPU、4乗根は GPU。../pi と ../pi-cuda のコードを使う)
 ```
 
 ## 新しい方法の追加
