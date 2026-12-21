@@ -10,6 +10,7 @@
 | [`pi/`](pi/) | 基の方法。CPU で逐次計算 | gcc |
 | [`pi-cuda/`](pi-cuda/) | `pi/` と同じアルゴリズムで、多倍長演算の内部を CUDA で並列化 ([詳細](pi-cuda/README.md)) | nvcc, NVIDIA GPU |
 | [`pi-hybrid/`](pi-hybrid/) | Σ計算は CPU (`pi` と同じ処理)、π^4計算・4乗根は GPU (`pi-cuda` と同じ処理) ([詳細](pi-hybrid/README.md)) | nvcc, NVIDIA GPU |
+| [`pi-hybrid-opt/`](pi-hybrid-opt/) | `pi-hybrid` の改良版 (アルゴリズムは同じ)。Σ計算の割り算・繰り上がりをまとめ、4乗根の初期値を改善 ([詳細](pi-hybrid-opt/README.md)) | nvcc, NVIDIA GPU |
 
 ## クイックスタート
 
@@ -101,7 +102,8 @@ $$
 │   ├── mulprec.{h,c} 多倍長演算
 │   └── pi.txt        検算用の円周率 10 万桁
 ├── pi-cuda/          CUDA 版 (pi.txt は ../pi/pi.txt へのリンク)
-└── pi-hybrid/        ハイブリッド版 (Σ は CPU、4乗根は GPU。../pi と ../pi-cuda のコードを使う)
+├── pi-hybrid/        ハイブリッド版 (Σ は CPU、4乗根は GPU。../pi と ../pi-cuda のコードを使う)
+└── pi-hybrid-opt/    pi-hybrid の改良版 (アルゴリズムは同じ)
 ```
 
 ## 新しい方法の追加
