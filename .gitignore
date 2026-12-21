@@ -1,0 +1,9 @@
+# ビルド生成物 (make clean で消えるもの)
+*.out
+*.exe
+*.o
+.pi-*
+
+# 実行結果・プロファイル
+pi_digits.txt
+gmon.out
